@@ -18,7 +18,35 @@
             <TableColumn fx:id="estatusColumna" prefWidth="47.0" text="Estatus" />
         </columns>
       </TableView>
-      <AnchorPane layoutX="19.0" layoutY="102.0" prefHeight="200.0" prefWidth="200.0" />
-      <AnchorPane layoutX="45.0" layoutY="324.0" prefHeight="75.0" prefWidth="560.0" />
+      <AnchorPane layoutX="19.0" layoutY="102.0" prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <Label layoutX="15.0" layoutY="14.0" text="Tarea" textFill="#457b9d">
+               <font>
+                  <Font name="System Bold" size="19.0" />
+               </font>
+            </Label>
+            <Label layoutX="15.0" layoutY="73.0" text="Responsable" textFill="#457b9d">
+               <font>
+                  <Font name="System Bold" size="19.0" />
+               </font>
+            </Label>
+            <Label layoutX="15.0" layoutY="126.0" text="Estatus" textFill="#457b9d">
+               <font>
+                  <Font name="System Bold" size="19.0" />
+               </font>
+            </Label>
+            <TextField fx:id="nombreTareaTexto" layoutX="14.0" layoutY="48.0" />
+            <TextField fx:id="responsableTexto" layoutX="14.0" layoutY="101.0" />
+            <TextField fx:id="estatusTexto" layoutX="14.0" layoutY="155.0" />
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="65.0" layoutY="339.0" prefHeight="56.0" prefWidth="560.0">
+         <children>
+            <Button fx:id="agregarBoton" layoutX="27.0" layoutY="25.0" mnemonicParsing="false" onAction="#agregarTarea" style="-fx-background-color: #1d3557;" text="Agregar" textFill="#f1faee" />
+            <Button fx:id="modificarBoton" layoutX="131.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: #1d3557;" text="Modificar" textFill="#f1faee" />
+            <Button fx:id="eliminarBoton" layoutX="243.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: e63946;" text="Eliminar" textFill="#f1faee" />
+            <Button fx:id="limpiarBoton" layoutX="344.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: #ffe60a;" text="Eliminar Formulario" />
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>
