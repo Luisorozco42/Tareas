@@ -15,7 +15,7 @@ import lombok.ToString;
 public class Tarea {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer idTare;
+    private Integer idTarea;
     private String nombre;
     private String responsable;
     private String estado;

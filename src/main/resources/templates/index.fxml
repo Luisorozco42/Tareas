@@ -4,13 +4,13 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gm.tareas.controlador.IndexControlador">
+<AnchorPane prefHeight="419.0" prefWidth="649.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gm.tareas.controlador.IndexControlador">
    <children>
-      <Label layoutX="195.0" layoutY="46.0" text="Sistema de Tareas" textFill="#e63946">
+      <Label layoutX="219.0" layoutY="47.0" text="Sistema de Tareas" textFill="#e63946">
          <font>
             <Font name="System Bold" size="25.0" />
          </font></Label>
-      <TableView fx:id="tareaTabla" layoutX="137.0" layoutY="122.0" prefHeight="203.0" prefWidth="327.0">
+      <TableView fx:id="tareaTabla" layoutX="286.0" layoutY="102.0" prefHeight="215.0" prefWidth="349.0">
         <columns>
           <TableColumn fx:id="idTareaColumna" prefWidth="75.0" text="ID" />
           <TableColumn fx:id="tareaColumna" prefWidth="75.0" text="Tarea" />
@@ -18,5 +18,7 @@
             <TableColumn fx:id="estatusColumna" prefWidth="47.0" text="Estatus" />
         </columns>
       </TableView>
+      <AnchorPane layoutX="19.0" layoutY="102.0" prefHeight="200.0" prefWidth="200.0" />
+      <AnchorPane layoutX="45.0" layoutY="324.0" prefHeight="75.0" prefWidth="560.0" />
    </children>
 </AnchorPane>
