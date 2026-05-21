@@ -107,7 +107,7 @@ public class IndexControlador implements Initializable {
         tarea.setEstado(estatusTexto.getText());
     }
 
-    private void limpiarFormulario() {
+    public void limpiarFormulario() {
         idTareaInterno = null;
         nombreTareaTexto.clear();
         responsableTexto.clear();
@@ -144,5 +144,18 @@ public class IndexControlador implements Initializable {
         mostrarMensaje("Información", "Tarea Modificada");
         limpiarFormulario();
         listarTareas();
+    }
+
+    public void eliminarTarea(ActionEvent actionEvent) {
+        var tarea = tareaTabla.getSelectionModel().getSelectedItem();
+        if (tarea != null) {
+            logger.info("Registro a eliminar tarea" + tarea);
+            tareaServicicio.eliminarTarea(tarea);
+            mostrarMensaje("Información", "Tarea eliminada: " + tarea.getNombre());
+            limpiarFormulario();
+            listarTareas();
+        }else {
+            mostrarMensaje("Error", "No se ha selecciona ninguna tarea");
+        }
     }
 }

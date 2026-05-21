@@ -44,8 +44,8 @@
          <children>
             <Button fx:id="agregarBoton" layoutX="27.0" layoutY="25.0" mnemonicParsing="false" onAction="#agregarTarea" style="-fx-background-color: #1d3557;" text="Agregar" textFill="#f1faee" />
             <Button fx:id="modificarBoton" layoutX="131.0" layoutY="25.0" mnemonicParsing="false" onAction="#modificarTarea" style="-fx-background-color: #1d3557;" text="Modificar" textFill="#f1faee" />
-            <Button fx:id="eliminarBoton" layoutX="243.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: e63946;" text="Eliminar" textFill="#f1faee" />
-            <Button fx:id="limpiarBoton" layoutX="344.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: #ffe60a;" text="Eliminar Formulario" />
+            <Button fx:id="eliminarBoton" layoutX="243.0" layoutY="25.0" mnemonicParsing="false" onAction="#eliminarTarea" style="-fx-background-color: e63946;" text="Eliminar" textFill="#f1faee" />
+            <Button fx:id="limpiarBoton" layoutX="344.0" layoutY="25.0" mnemonicParsing="false" onAction="#limpiarFormulario" style="-fx-background-color: #ffe60a;" text="Eliminar Formulario" />
          </children>
       </AnchorPane>
    </children>
