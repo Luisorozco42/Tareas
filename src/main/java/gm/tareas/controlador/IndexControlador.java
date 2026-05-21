@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,6 +51,8 @@ public class IndexControlador implements Initializable {
     @FXML
     private TextField estatusTexto;
 
+    private Integer idTareaInterno;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         tareaTabla.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
@@ -79,6 +82,7 @@ public class IndexControlador implements Initializable {
         else{
             var tarea = new Tarea();
             recolectarDatosFormulario(tarea);
+            tarea.setIdTarea(null   );
             tareaServicicio.guardarTarea(tarea);
             mostrarMensaje("Informacion", "Tarea agregada");
             limpiarFormulario();
@@ -95,14 +99,50 @@ public class IndexControlador implements Initializable {
     }
 
     private void recolectarDatosFormulario(Tarea tarea) {
+        if (idTareaInterno != null) {
+            tarea.setIdTarea(idTareaInterno);
+        }
         tarea.setNombre(nombreTareaTexto.getText());
         tarea.setResponsable(responsableTexto.getText());
         tarea.setEstado(estatusTexto.getText());
     }
 
     private void limpiarFormulario() {
+        idTareaInterno = null;
         nombreTareaTexto.clear();
         responsableTexto.clear();
         estatusTexto.clear();
+    }
+
+    public void cargarTareaFormulario(MouseEvent mouseEvent) {
+
+        Tarea tarea = tareaTabla.getSelectionModel().getSelectedItem();
+
+        if (tarea != null) {
+            this.idTareaInterno = tarea.getIdTarea();
+            this.nombreTareaTexto.setText(tarea.getNombre());
+            this.responsableTexto.setText(tarea.getResponsable());
+            this.estatusTexto.setText(tarea.getEstado());
+        }
+    }
+
+    public void modificarTarea(ActionEvent actionEvent) {
+        if (idTareaInterno == null) {
+            mostrarMensaje("Información", "Debe seleccionar una tarea");
+            return;
+        }
+        if (nombreTareaTexto.getText().isEmpty()) {
+            mostrarMensaje("Error Validación", "Debe proporcionar una tarea");
+            nombreTareaTexto.requestFocus();
+            return;
+        }
+
+        var tarea = new Tarea();
+
+        recolectarDatosFormulario(tarea);
+        tareaServicicio.guardarTarea(tarea);
+        mostrarMensaje("Información", "Tarea Modificada");
+        limpiarFormulario();
+        listarTareas();
     }
 }

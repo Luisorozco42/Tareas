@@ -10,7 +10,7 @@
          <font>
             <Font name="System Bold" size="25.0" />
          </font></Label>
-      <TableView fx:id="tareaTabla" layoutX="286.0" layoutY="102.0" prefHeight="215.0" prefWidth="349.0">
+      <TableView fx:id="tareaTabla" layoutX="286.0" layoutY="102.0" onMouseClicked="#cargarTareaFormulario" prefHeight="215.0" prefWidth="349.0">
         <columns>
           <TableColumn fx:id="idTareaColumna" prefWidth="75.0" text="ID" />
           <TableColumn fx:id="tareaColumna" prefWidth="75.0" text="Tarea" />
@@ -43,7 +43,7 @@
       <AnchorPane layoutX="65.0" layoutY="339.0" prefHeight="56.0" prefWidth="560.0">
          <children>
             <Button fx:id="agregarBoton" layoutX="27.0" layoutY="25.0" mnemonicParsing="false" onAction="#agregarTarea" style="-fx-background-color: #1d3557;" text="Agregar" textFill="#f1faee" />
-            <Button fx:id="modificarBoton" layoutX="131.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: #1d3557;" text="Modificar" textFill="#f1faee" />
+            <Button fx:id="modificarBoton" layoutX="131.0" layoutY="25.0" mnemonicParsing="false" onAction="#modificarTarea" style="-fx-background-color: #1d3557;" text="Modificar" textFill="#f1faee" />
             <Button fx:id="eliminarBoton" layoutX="243.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: e63946;" text="Eliminar" textFill="#f1faee" />
             <Button fx:id="limpiarBoton" layoutX="344.0" layoutY="25.0" mnemonicParsing="false" style="-fx-background-color: #ffe60a;" text="Eliminar Formulario" />
          </children>
